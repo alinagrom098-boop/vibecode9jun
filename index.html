@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alina Hrom — Marketing & Growth Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0D1B2A;
+    --navy2:  #152336;
+    --orange: #E8491D;
+    --orange2:#FF6B42;
+    --cream:  #F5F0E8;
+    --sage:   #8FA89C;
+    --mid:    #3A4F63;
+    --light:  #C8D6E5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(13,27,42,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: background .3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 1.25rem;
+    letter-spacing: .02em; color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--orange); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    color: var(--light); font-size: .85rem; font-weight: 500;
+    text-decoration: none; letter-spacing: .08em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange); color: #fff !important;
+    padding: .45rem 1.2rem; border-radius: 2px;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--orange2) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 9rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      linear-gradient(135deg, var(--navy) 55%, var(--navy2) 100%);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; right: -10%; top: -10%;
+    width: 70%; height: 120%;
+    background: linear-gradient(135deg, transparent 45%, rgba(232,73,29,.12) 100%);
+    clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  .hero-text { position: relative; z-index: 1; padding-right: 3rem; }
+  .hero-eyebrow {
+    font-size: .75rem; font-weight: 600; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 2.5rem; height: 2px; background: var(--orange);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -.02em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em {
+    font-style: italic; font-weight: 400;
+    color: var(--orange);
+  }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--light); max-width: 480px;
+    margin-bottom: 2.5rem; line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange); color: #fff;
+    padding: .85rem 2rem; border-radius: 2px;
+    text-decoration: none; font-weight: 500; font-size: .9rem;
+    letter-spacing: .05em; text-transform: uppercase;
+    transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange2); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,.25); color: var(--cream);
+    padding: .85rem 2rem; border-radius: 2px;
+    text-decoration: none; font-weight: 400; font-size: .9rem;
+    letter-spacing: .05em; text-transform: uppercase;
+    transition: border-color .2s, color .2s, transform .15s;
+    display: inline-block;
+  }
+  .btn-outline:hover {
+    border-color: var(--orange); color: var(--orange);
+    transform: translateY(-1px);
+  }
+  .hero-photo-wrap {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-photo-frame {
+    position: relative; width: 360px; height: 420px;
+  }
+  .hero-photo-frame::before {
+    content: ''; position: absolute;
+    inset: -16px -16px 16px 16px;
+    border: 2px solid var(--orange); border-radius: 2px;
+    opacity: .5;
+  }
+  .hero-photo-frame::after {
+    content: ''; position: absolute;
+    bottom: -24px; right: -24px;
+    width: 120px; height: 120px;
+    background: var(--orange); opacity: .12; border-radius: 2px;
+  }
+  .hero-photo-frame img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top;
+    border-radius: 2px; filter: grayscale(20%) contrast(1.05);
+  }
+  .hero-photo-placeholder {
+    width: 100%; height: 100%; border-radius: 2px;
+    background: linear-gradient(160deg, var(--mid) 0%, var(--navy2) 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 1rem;
+    color: var(--sage); font-size: .85rem; letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .hero-photo-placeholder svg { opacity: .4; }
+  .hero-stats {
+    position: absolute; bottom: -2rem; left: -2rem;
+    display: flex; gap: 1px; z-index: 2;
+  }
+  .stat-chip {
+    background: var(--navy2); border: 1px solid rgba(255,255,255,.08);
+    padding: .9rem 1.4rem; border-radius: 2px;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--orange);
+    display: block; line-height: 1;
+  }
+  .stat-label { font-size: .7rem; color: var(--sage); letter-spacing: .1em; text-transform: uppercase; }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 6rem 3rem; }
+  .section-eyebrow {
+    font-size: .72rem; font-weight: 600; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: .75rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 1.8rem; height: 2px; background: var(--orange);
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700;
+    line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--sage); font-size: .95rem; max-width: 560px; }
+
+  /* ── TILES GRID ── */
+  #work { background: var(--navy); }
+  .tiles-header { margin-bottom: 3.5rem; }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.05);
+  }
+  .tile {
+    position: relative; overflow: hidden;
+    background: var(--navy2);
+    padding: 2.5rem 2rem;
+    min-height: 240px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    cursor: default;
+    transition: background .3s;
+  }
+  .tile::after {
+    content: ''; position: absolute;
+    top: 0; right: -100%; bottom: 0; width: 3px;
+    background: var(--orange);
+    transition: right .35s cubic-bezier(.4,0,.2,1);
+  }
+  .tile:hover { background: #1a2d42; }
+  .tile:hover::after { right: 0; }
+  .tile-icon {
+    font-size: 2rem; margin-bottom: 1rem; opacity: .7;
+    display: block;
+  }
+  .tile h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: .6rem; line-height: 1.25;
+  }
+  .tile p { font-size: .85rem; color: var(--sage); line-height: 1.65; }
+  .tile-tag {
+    display: inline-block; margin-top: 1.2rem;
+    font-size: .65rem; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--orange);
+    border: 1px solid rgba(232,73,29,.3); padding: .25rem .7rem;
+    border-radius: 2px;
+  }
+  .tile-wide { grid-column: span 2; }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  #experience { background: var(--navy2); }
+  .exp-grid {
+    display: grid; grid-template-columns: 1fr 2px 1fr;
+    gap: 0 3rem; margin-top: 3.5rem;
+    position: relative;
+  }
+  .timeline-line {
+    background: linear-gradient(to bottom, var(--orange) 0%, rgba(232,73,29,.1) 100%);
+    position: relative;
+  }
+  .exp-item {
+    padding: 0 0 3.5rem;
+    position: relative;
+  }
+  .exp-item.right { padding-left: .5rem; }
+  .exp-item.left { text-align: right; padding-right: .5rem; }
+  .exp-dot {
+    position: absolute; top: .35rem;
+    width: 10px; height: 10px;
+    background: var(--orange); border-radius: 50%;
+    border: 2px solid var(--navy2);
+  }
+  .exp-item.right .exp-dot { left: -3.65rem; }
+  .exp-item.left .exp-dot  { right: -3.65rem; }
+  .exp-date {
+    font-size: .72rem; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--orange); margin-bottom: .4rem;
+  }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: .25rem;
+  }
+  .exp-company {
+    font-size: .85rem; color: var(--sage); margin-bottom: .75rem;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: .83rem; color: var(--light); line-height: 1.6;
+    margin-bottom: .3rem; padding-left: 1rem; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--orange); font-size: .75rem;
+  }
+  .exp-item.left .exp-bullets li { padding-left: 0; padding-right: 1rem; text-align: right; }
+  .exp-item.left .exp-bullets li::before { left: auto; right: 0; content: '←'; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--navy); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,.05);
+    margin-top: 3rem;
+    border: 1px solid rgba(255,255,255,.05);
+  }
+  .skill-card {
+    background: var(--navy2); padding: 2rem 1.5rem;
+    transition: background .25s;
+  }
+  .skill-card:hover { background: #1a2d42; }
+  .skill-label {
+    font-size: .7rem; font-weight: 600; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 1rem;
+  }
+  .skill-items { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .skill-pill {
+    background: rgba(255,255,255,.06); color: var(--light);
+    padding: .3rem .75rem; border-radius: 100px;
+    font-size: .75rem; border: 1px solid rgba(255,255,255,.08);
+    white-space: nowrap;
+  }
+
+  /* ── ABOUT / PERSONAL ── */
+  #about {
+    background: var(--navy2);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-text .section-title { margin-bottom: 1.5rem; }
+  .about-text p { color: var(--light); margin-bottom: 1.2rem; font-size: .95rem; line-height: 1.85; }
+  .about-text p strong { color: var(--cream); font-weight: 500; }
+  .languages { margin-top: 2rem; }
+  .lang-row {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: .9rem;
+  }
+  .lang-name { font-size: .8rem; font-weight: 500; width: 6rem; color: var(--cream); }
+  .lang-bar { flex: 1; height: 3px; background: rgba(255,255,255,.1); border-radius: 2px; }
+  .lang-fill { height: 100%; background: var(--orange); border-radius: 2px; }
+  .lang-level { font-size: .72rem; color: var(--sage); width: 4.5rem; text-align: right; }
+  .highlights-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.05);
+  }
+  .hl-card {
+    background: var(--navy); padding: 2rem 1.5rem;
+    display: flex; flex-direction: column; gap: .5rem;
+  }
+  .hl-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; color: var(--orange);
+    line-height: 1;
+  }
+  .hl-title { font-size: .82rem; font-weight: 500; color: var(--cream); }
+  .hl-sub { font-size: .75rem; color: var(--sage); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+  .contact-info { }
+  .contact-info p { color: var(--light); font-size: .95rem; line-height: 1.8; margin-bottom: 2rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .c-icon {
+    width: 2.2rem; height: 2.2rem; flex-shrink: 0;
+    border: 1px solid rgba(232,73,29,.3);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--orange); font-size: .9rem;
+  }
+  .c-detail { font-size: .85rem; }
+  .c-label { font-size: .65rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--sage); }
+  .c-value { color: var(--cream); }
+  .c-value a { color: var(--cream); text-decoration: none; transition: color .2s; }
+  .c-value a:hover { color: var(--orange); }
+  .contact-form-wrap {
+    background: var(--navy2); padding: 2.5rem;
+    border: 1px solid rgba(255,255,255,.06);
+  }
+  .contact-form-wrap h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; margin-bottom: 1.8rem;
+  }
+  .form-row { margin-bottom: 1.2rem; }
+  .form-row label {
+    display: block; font-size: .7rem; font-weight: 600;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: .5rem;
+  }
+  .form-row input, .form-row textarea {
+    width: 100%; background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1); border-radius: 2px;
+    color: var(--cream); font-family: 'Inter', sans-serif;
+    font-size: .9rem; padding: .8rem 1rem;
+    outline: none; transition: border-color .2s;
+    resize: vertical;
+  }
+  .form-row input:focus, .form-row textarea:focus {
+    border-color: var(--orange);
+  }
+  .form-row input::placeholder, .form-row textarea::placeholder {
+    color: rgba(255,255,255,.2);
+  }
+  .form-submit {
+    width: 100%; background: var(--orange); color: #fff;
+    border: none; cursor: pointer;
+    padding: .9rem; font-family: 'Inter', sans-serif;
+    font-size: .85rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; border-radius: 2px;
+    transition: background .2s;
+  }
+  .form-submit:hover { background: var(--orange2); }
+
+  /* ── SOCIAL BAR ── */
+  .social-bar { display: flex; gap: .8rem; margin-top: 2rem; }
+  .social-btn {
+    width: 2.2rem; height: 2.2rem;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 2px; color: var(--sage);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: .85rem;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .social-btn:hover {
+    border-color: var(--orange); color: var(--orange);
+    background: rgba(232,73,29,.08);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #090f18;
+    padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,.05);
+  }
+  footer p { font-size: .78rem; color: var(--mid); }
+  footer a { color: var(--sage); text-decoration: none; }
+  footer a:hover { color: var(--orange); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; gap: 3rem; }
+    .hero-photo-wrap { display: none; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .tile-wide { grid-column: span 2; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .timeline-line { display: none; }
+    .exp-item.left { text-align: left; padding-right: 0; padding-left: 1.5rem; }
+    .exp-item.left .exp-dot { right: auto; left: 0; }
+    .exp-item.left .exp-bullets li { padding-left: 1rem; padding-right: 0; text-align: left; }
+    .exp-item.left .exp-bullets li::before { left: 0; right: auto; content: '→'; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    #about { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    section { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: .5rem; text-align: center; padding: 1.5rem; }
+  }
+  @media (max-width: 560px) {
+    .tiles { grid-template-columns: 1fr; }
+    .tile-wide { grid-column: span 1; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .highlights-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Alina <span>Hrom</span></a>
+  <ul>
+    <li><a href="#work">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-text reveal">
+    <div class="hero-eyebrow">Marketing &amp; Growth</div>
+    <h1>Turning ideas into<br><em>audience impact</em></h1>
+    <p class="hero-desc">
+      B2B SaaS marketing specialist with 5+ years building content engines, demand-gen campaigns, and community growth programs — from Kyiv to Copenhagen.
+    </p>
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Let's Connect</a>
+    </div>
+  </div>
+  <div class="hero-photo-wrap reveal">
+    <div class="hero-photo-frame">
+      <!-- Swap src for a real photo URL if hosting one, e.g. your LinkedIn photo -->
+      <div class="hero-photo-placeholder">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="22" r="14" stroke="#8FA89C" stroke-width="2"/>
+          <path d="M4 58c0-15.464 12.536-28 28-28s28 12.536 28 28" stroke="#8FA89C" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Add your photo</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-chip">
+          <span class="stat-num">5+</span>
+          <span class="stat-label">Years in B2B</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num">40+</span>
+          <span class="stat-label">Countries visited</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE TILES -->
+<section id="work">
+  <div class="tiles-header reveal">
+    <div class="section-eyebrow">What I Do</div>
+    <h2 class="section-title">Areas of Expertise</h2>
+    <p class="section-sub">From content strategy to community growth, I connect brands with the audiences that matter.</p>
+  </div>
+  <div class="tiles reveal">
+    <div class="tile tile-wide">
+      <span class="tile-icon">✍️</span>
+      <h3>Content Marketing &amp; Demand Generation</h3>
+      <p>Building content strategies that convert — gated resources, blog programs, case studies, webinars, and ABM assets aligned to sales pipeline goals.</p>
+      <span class="tile-tag">Core Specialty</span>
+    </div>
+    <div class="tile">
+      <span class="tile-icon">📣</span>
+      <h3>Social Media &amp; Paid Campaigns</h3>
+      <p>LinkedIn Ads, organic social, and integrated campaigns that drive measurable brand awareness and lead generation.</p>
+      <span class="tile-tag">B2B Growth</span>
+    </div>
+    <div class="tile">
+      <span class="tile-icon">🌐</span>
+      <h3>Website &amp; UX Development</h3>
+      <p>WordPress-led site development and optimization — new pages, UX improvements, and cross-team collaboration from brief to launch.</p>
+      <span class="tile-tag">WordPress · SEO</span>
+    </div>
+    <div class="tile">
+      <span class="tile-icon">🤝</span>
+      <h3>Partnership &amp; Event Management</h3>
+      <p>End-to-end event logistics, partnership campaigns, and stakeholder engagement that expand reach and build lasting relationships.</p>
+      <span class="tile-tag">Growth</span>
+    </div>
+    <div class="tile">
+      <span class="tile-icon">👩‍💻</span>
+      <h3>Community Building</h3>
+      <p>Growing purpose-driven communities — currently supporting TechWomen Copenhagen through marketing, events, and initiatives that connect women in tech.</p>
+      <span class="tile-tag">TechWomen Cph</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <div class="section-eyebrow">Career Path</div>
+    <h2 class="section-title">Work Experience</h2>
+    <p class="section-sub">A journey through B2B SaaS, AI/data analytics, and marketing leadership.</p>
+  </div>
+  <div class="exp-grid">
+    <!-- LEFT column -->
+    <div>
+      <div class="exp-item left reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-date">2025 – Present</div>
+        <div class="exp-role">Marketing &amp; Community Growth Lead</div>
+        <div class="exp-company">TechWomen Copenhagen · Enthusiast</div>
+        <ul class="exp-bullets">
+          <li>Supporting community growth through marketing and events that empower women in tech</li>
+        </ul>
+      </div>
+      <div class="exp-item left reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-date">2022 – 2023</div>
+        <div class="exp-role">Market Development Representative</div>
+        <div class="exp-company">Lokalise · Remote</div>
+        <ul class="exp-bullets">
+          <li>Executed content-driven lead generation campaigns</li>
+          <li>Created ABM collateral: case studies, blog posts, and presentations</li>
+          <li>Managed lead data in Salesforce CRM</li>
+        </ul>
+      </div>
+      <div class="exp-item left reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-date">2019 – 2020</div>
+        <div class="exp-role">Sales Development Representative</div>
+        <div class="exp-company">DataRobot · Kyiv</div>
+        <ul class="exp-bullets">
+          <li>Built pipeline via LinkedIn, email outreach, and cold calling</li>
+          <li>Overachieved targets by 120% for four consecutive quarters</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CENTER line -->
+    <div class="timeline-line"></div>
+
+    <!-- RIGHT column -->
+    <div>
+      <div class="exp-item right reveal" style="padding-top:4rem">
+        <div class="exp-dot"></div>
+        <div class="exp-date">2023 – Present</div>
+        <div class="exp-role">Growth Marketing Coordinator</div>
+        <div class="exp-company">7Dxperts · Remote · Copenhagen / London</div>
+        <ul class="exp-bullets">
+          <li>Leading website development &amp; optimization in WordPress</li>
+          <li>Designing and executing LinkedIn Ads and social campaigns</li>
+          <li>Managing content production: webinars, videos, gated resources</li>
+          <li>Running direct mail campaigns from concept to digital integration</li>
+          <li>Leading end-to-end event management</li>
+        </ul>
+      </div>
+      <div class="exp-item right reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-date">2020 – 2022</div>
+        <div class="exp-role">Content Marketing Coordinator</div>
+        <div class="exp-company">DataRobot · Kyiv</div>
+        <ul class="exp-bullets">
+          <li>Managed all marketing collateral — eBooks, white papers, case studies, blogs</li>
+          <li>Developed blog strategy and managed the editorial calendar</li>
+          <li>Coordinated across design, web, SEO, and product teams</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-eyebrow">Toolkit</div>
+    <h2 class="section-title">Skills &amp; Technologies</h2>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-label">CRM &amp; Sales</div>
+      <div class="skill-items">
+        <span class="skill-pill">Salesforce</span>
+        <span class="skill-pill">Pipedrive</span>
+        <span class="skill-pill">Salesloft</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-label">CMS &amp; Web</div>
+      <div class="skill-items">
+        <span class="skill-pill">WordPress</span>
+        <span class="skill-pill">Oxygen</span>
+        <span class="skill-pill">Wix</span>
+        <span class="skill-pill">Squarespace</span>
+        <span class="skill-pill">Kapost</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-label">Design &amp; Creative</div>
+      <div class="skill-items">
+        <span class="skill-pill">Canva</span>
+        <span class="skill-pill">Figma (basic)</span>
+        <span class="skill-pill">Veed</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-label">Marketing &amp; Ads</div>
+      <div class="skill-items">
+        <span class="skill-pill">LinkedIn Ads</span>
+        <span class="skill-pill">Mailchimp</span>
+        <span class="skill-pill">ABM</span>
+        <span class="skill-pill">SEO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <div class="section-eyebrow">About Me</div>
+    <h2 class="section-title">The person behind the campaigns</h2>
+    <p>I'm a <strong>Marketing and Sales Specialist</strong> with a background in psychology and a career built in B2B SaaS and AI/data analytics. I thrive at the intersection of storytelling and strategy — turning complex products into compelling narratives audiences actually care about.</p>
+    <p>Originally from Ukraine, now based in <strong>Copenhagen</strong>, I bring a global perspective to everything I build. I'm passionate about community, having recently joined TechWomen Copenhagen to help grow a space where women in tech can connect and thrive.</p>
+    <p>Outside of work, I hike volcanoes 🌋, have visited <strong>40+ countries</strong>, and maintain a very serious personal coconut-rating system. Ask me about it.</p>
+    <div class="languages">
+      <div class="lang-row">
+        <span class="lang-name">English</span>
+        <div class="lang-bar"><div class="lang-fill" style="width:92%"></div></div>
+        <span class="lang-level">Proficient</span>
+      </div>
+      <div class="lang-row">
+        <span class="lang-name">Ukrainian</span>
+        <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+        <span class="lang-level">Native</span>
+      </div>
+      <div class="lang-row">
+        <span class="lang-name">Danish</span>
+        <div class="lang-bar"><div class="lang-fill" style="width:18%"></div></div>
+        <span class="lang-level">Beginner</span>
+      </div>
+    </div>
+  </div>
+  <div class="highlights-grid reveal">
+    <div class="hl-card">
+      <div class="hl-num">5+</div>
+      <div class="hl-title">Years in B2B SaaS &amp; AI</div>
+      <div class="hl-sub">Across marketing, sales, and content roles</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-num">120%</div>
+      <div class="hl-title">Quota Achievement</div>
+      <div class="hl-sub">Four consecutive quarters at DataRobot</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-num">40+</div>
+      <div class="hl-title">Countries Visited</div>
+      <div class="hl-sub">Avid traveler with a volcano-hiking habit</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-num">M.Sc.</div>
+      <div class="hl-title">Psychology</div>
+      <div class="hl-sub">National Aviation University, Kyiv</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <div class="section-eyebrow">Contact</div>
+      <h2 class="section-title">Let's work together</h2>
+      <p>Whether you're looking for a marketing collaborator, a growth partner, or just want to talk coconuts — I'd love to hear from you.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="c-icon">✉</div>
+          <div class="c-detail">
+            <div class="c-label">Email</div>
+            <div class="c-value"><a href="mailto:alina_hrom@yahoo.com.ua">alina_hrom@yahoo.com.ua</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div class="c-detail">
+            <div class="c-label">Phone</div>
+            <div class="c-value"><a href="tel:+4578881568">+45 7888 15 68</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <div class="c-detail">
+            <div class="c-label">Location</div>
+            <div class="c-value">Copenhagen, Denmark</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">in</div>
+          <div class="c-detail">
+            <div class="c-label">LinkedIn</div>
+            <div class="c-value"><a href="https://www.linkedin.com/in/alina-hrom" target="_blank" rel="noopener">linkedin.com/in/alina-hrom</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="social-bar">
+        <a href="https://www.linkedin.com/in/alina-hrom" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="mailto:alina_hrom@yahoo.com.ua" class="social-btn" aria-label="Email">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap reveal">
+      <h3>Send a Message</h3>
+      <div class="form-row">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Jane Smith">
+      </div>
+      <div class="form-row">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="jane@company.com">
+      </div>
+      <div class="form-row">
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Tell me about your project or opportunity..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit(event)">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Alina Hrom · Copenhagen, Denmark</p>
+  <p>Built with care · <a href="https://html5up.net" target="_blank" rel="noopener">Design inspired by HTML5 UP</a></p>
+</footer>
+
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// Stagger children of tiles
+document.querySelectorAll('.tiles .tile').forEach((tile, i) => {
+  tile.style.transitionDelay = (i * 60) + 'ms';
+  tile.classList.add('reveal');
+  observer.observe(tile);
+});
+
+// Nav background on scroll
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.style.background = window.scrollY > 40
+    ? 'rgba(13,27,42,0.97)'
+    : 'rgba(13,27,42,0.85)';
+});
+
+// Simple form handler
+function handleSubmit(e) {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('message').value.trim();
+  if (!name || !email || !msg) {
+    alert('Please fill in all fields before sending.');
+    return;
+  }
+  // Opens default mail client as fallback (GitHub Pages has no server)
+  const subject = encodeURIComponent('Message from ' + name + ' via your portfolio');
+  const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg);
+  window.location.href = 'mailto:alina_hrom@yahoo.com.ua?subject=' + subject + '&body=' + body;
+}
+</script>
+</body>
+</html>
